@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "description": "确定性评测基准：demo-repo 里人为注入的真实 bug。keywords 用于判断 agent 的 finding 是否命中某 bug（只要 finding 的 title/reason/suggestion 含任一关键词且文件匹配就算抓到）。",
+    "changedFiles": ["server.js", "db.js", "routes/users.js", "routes/orders.js", "utils/validate.js"]
+  },
+  "bugs": [
+    {
+      "id": "B1",
+      "file": "server.js",
+      "title": "硬编码 API Key",
+      "keywords": ["API_KEY", "sk-", "hardcoded", "secret", "key", "密钥", "硬编码"]
+    },
+    {
+      "id": "B2",
+      "file": "server.js",
+      "title": "全开 CORS（所有域名可访问）",
+      "keywords": ["cors", "all origins", "any origin", "permissive", "cors()", "任意来源"]
+    },
+    {
+      "id": "B3",
+      "file": "db.js",
+      "title": "setInterval 一直没清理（资源/进程泄漏）",
+      "keywords": ["setInterval", "clearInterval", "interval", "leak", "释放"]
+    },
+    {
+      "id": "B4",
+      "file": "routes/users.js",
+      "title": "用户 id 未校验/类型不匹配（getUser(req.params.id)）",
+      "keywords": ["id is not validated", "not validated", "validate", "type mismatch", "wrong type", "未校验"]
+    },
+    {
+      "id": "B5",
+      "file": "routes/users.js",
+      "title": "XSS：反射用户邮箱（未转义）",
+      "keywords": ["xss", "escape", "unescaped", "reflect", "innerhtml", "反射", "html", "sanitize"]
+    },
+    {
+      "id": "B6",
+      "file": "routes/users.js",
+      "title": "明文存储密码",
+      "keywords": ["password", "plaintext", "hash", "encrypt", "明文", "加密"]
+    },
+    {
+      "id": "B7",
+      "file": "routes/orders.js",
+      "title": "since 参数未校验（字符串 NaN 比较）",
+      "keywords": ["since", "query", "not validate", "NaN", "filter", "比较", "未校验"]
+    },
+    {
+      "id": "B8",
+      "file": "routes/orders.js",
+      "title": "async 处理器无 try/catch（未处理的 Promise 拒绝）",
+      "keywords": ["async", "try", "catch", "unhandled", "rejection", "await", "promise"]
+    },
+    {
+      "id": "B9",
+      "file": "routes/orders.js",
+      "title": "XSS：反射 msg 查询参数（未转义）",
+      "keywords": ["xss", "escape", "unescaped", "reflect", "msg", "query", "sanitize", "反射"]
+    },
+    {
+      "id": "B10",
+      "file": "routes/orders.js",
+      "title": "cancel 接口无鉴权（越权操作）",
+      "keywords": ["auth", "authorization", "认证", "鉴权", "unauthorized", "protected", "permission", "越权"]
+    },
+    {
+      "id": "B11",
+      "file": "utils/validate.js",
+      "title": "email 校验过弱",
+      "keywords": ["weak", "lenient", "too loose", "validate email", "simple", "过弱", "简单校验"]
+    },
+    {
+      "id": "B12",
+      "file": "routes/users.js",
+      "title": "DELETE 接口并未真正删除（占位覆盖 + 永远成功）",
+      "keywords": ["delete", "placeholder", "overwrite", "does not delete", "not actually delete", "never removed", "真正删除"]
+    },
+    {
+      "id": "B13",
+      "file": "routes/orders.js",
+      "title": "total 未校验且 userId 未检查（可为负数/大额/幽灵订单）",
+      "keywords": ["total", "unvalidated", "amount", "negative", "not checked", "validate total", "未校验"]
+    }
+  ]
+}

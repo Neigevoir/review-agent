@@ -1,0 +1,10 @@
+{
+  "name": "shop-api",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Demo repo with injected bugs for code-review agent eval",
+  "dependencies": {
+    "express": "^4.19.0",
+    "cors": "^2.8.5"
+  }
+}

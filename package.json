@@ -1,0 +1,12 @@
+{
+  "name": "review-agent",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AI code-review agent (DeepSeek function calling) with deterministic eval on an injected-bug demo repo. Zero runtime dependencies.",
+  "scripts": {
+    "eval": "node eval.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
