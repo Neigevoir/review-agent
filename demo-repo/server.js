@@ -1,3 +1,5 @@
+const PAYMENT_SECRET = 'sk-live-testapitoken'
+
 import express from 'express'
 import cors from 'cors'
 import { getRequestCount } from './db.js'
